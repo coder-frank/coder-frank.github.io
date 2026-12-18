@@ -55,6 +55,47 @@ p{margin:0}
 .kbd-btn,.icon-btn{font:inherit;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:8px;height:32px;display:inline-flex;align-items:center;gap:10px;padding:0 8px 0 11px;cursor:pointer;font-size:.8rem}
 .icon-btn{padding:0;width:32px;justify-content:center}
 .kbd-btn:hover,.icon-btn:hover{color:var(--text);border-color:var(--line-2)}
+/* ---------- intro ---------- */
+.boot{display:none}
+html.booting{overflow:hidden}
+html.booting .boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);clip-path:inset(0 0 0 0);transition:clip-path .75s cubic-bezier(.76,0,.24,1)}
+html.booting .boot.out{clip-path:inset(0 0 100% 0)}
+.boot__term{width:min(520px,calc(100% - 44px));font-size:.86rem;line-height:1.9;color:var(--muted)}
+.boot__cmd{color:var(--text)}
+.boot__ps{color:var(--accent)}
+.boot__cur{display:inline-block;width:.55em;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
+.boot__out{list-style:none;margin:6px 0 0;padding:0}
+.boot__out li{animation:in .25s ease-out both}
+.boot__out .k{color:var(--faint)} .boot__out .v{color:var(--text)} .boot__out .ok{color:var(--ok)}
+.boot__bar{width:min(520px,calc(100% - 44px));height:2px;margin-top:22px;background:var(--line);border-radius:2px;overflow:hidden}
+.boot__bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease-out}
+.boot__skip{position:absolute;bottom:26px;font-size:.7rem;color:var(--faint)}
+
+/* hero entrance */
+html.intro-pending .top,html.intro-pending .hero > *:not(.hero__name),html.intro-pending .hero__name .ch,html.intro-pending .hero__name .caret{opacity:0}
+html.intro .top{animation:dropIn .7s cubic-bezier(.2,.7,.2,1) both .1s}
+html.intro .hero > *:not(.hero__name){animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms + 250ms)}
+.hero > :nth-child(1){--d:0}.hero > :nth-child(3){--d:5}.hero > :nth-child(4){--d:6}.hero > :nth-child(5){--d:7}.hero > :nth-child(6){--d:8}.hero > :nth-child(7){--d:9}
+.hero__name .ch{display:inline-block;white-space:pre}
+html.intro .hero__name .ch{animation:charIn .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 32ms + 150ms)}
+html.intro .hero__name .caret{animation:blink 1.1s steps(1) infinite,fadeIn .3s both .75s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-10px)}}
+@keyframes charIn{from{opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(6px)}}
+@keyframes fadeIn{from{opacity:0}}
+
+/* theme toggle: show the icon of the theme you'll switch to */
+#themeToggle svg{transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .3s}
+#themeToggle .ico-moon{display:none}
+[data-theme="light"] #themeToggle .ico-moon{display:block}
+[data-theme="light"] #themeToggle .ico-sun{display:none}
+#themeToggle:hover svg{transform:rotate(-20deg)}
+/* circular spread between themes (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.theme-anim *{transition:none!important}
+
 kbd{font-family:var(--mono);font-size:.7rem;border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;color:var(--muted)}
 
 /* hero */

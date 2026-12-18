@@ -10,12 +10,87 @@
 
   $('#year').textContent = new Date().getFullYear();
 
+  /* ---------- intro ---------- */
+  (function intro() {
+    const root = document.documentElement;
+    // split the name into letters for the entrance (h1 keeps an aria-label)
+    const h1 = $('.hero__name'), txt = h1.firstChild;
+    if (txt && txt.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      [...txt.textContent].forEach((c, i) => {
+        const sp = document.createElement('span');
+        sp.className = 'ch'; sp.textContent = c; sp.style.setProperty('--i', i); sp.setAttribute('aria-hidden', 'true');
+        frag.appendChild(sp);
+      });
+      h1.replaceChild(frag, txt);
+    }
+    const startHero = () => { root.classList.add('intro'); root.classList.remove('intro-pending'); };
+    if (!root.classList.contains('booting')) { if (root.classList.contains('intro-pending')) startHero(); return; }
+
+    const boot = $('#boot'), cmdEl = $('#bootCmd'), out = $('#bootOut'), bar = $('#bootBar');
+    const cmd = 'curl -sI https://coder-frank.github.io';
+    const lines = [
+      ['HTTP/2', '200 OK', 'ok'],
+      ['x-engineer:', 'Ebuka Mbanusi'],
+      ['x-stack:', 'laravel · payments · queues · real-time'],
+      ['x-services:', S.length + ' registered'],
+      ['x-status:', 'open to work', 'ok'],
+    ];
+    const total = cmd.length + lines.length * 8;
+    let step = 0, done = false;
+    const tick = () => { step++; bar.style.width = Math.min(100, step / total * 100) + '%'; };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    function finish() {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('booted', '1'); } catch (e) {}
+      bar.style.width = '100%';
+      boot.classList.add('out');
+      setTimeout(startHero, 120);
+      setTimeout(() => root.classList.remove('booting'), 800);
+      removeEventListener('keydown', finish); removeEventListener('pointerdown', finish);
+    }
+    addEventListener('keydown', finish); addEventListener('pointerdown', finish);
+    (async () => {
+      for (const c of cmd) { if (done) return; cmdEl.textContent += c; tick(); await wait(13); }
+      await wait(140);
+      for (const [k, v, cls] of lines) {
+        if (done) return;
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="k">${k}</span> <span class="${cls || 'v'}">${esc(v)}</span>`;
+        out.appendChild(li); for (let i = 0; i < 8; i++) tick();
+        await wait(105);
+      }
+      await wait(260);
+      finish();
+    })();
+  })();
+
   /* ---------- theme ---------- */
   $('#themeToggle').addEventListener('click', toggleTheme);
-  function toggleTheme() {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
+  // New theme spreads out as a circle from the toggle (or the click point).
+  function toggleTheme(e) {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (err) {}
+    };
+    if (!document.startViewTransition || reduced) return apply();
+
+    let x, y;
+    if (e && e.clientX) { x = e.clientX; y = e.clientY; }
+    else { const r = $('#themeToggle').getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    root.classList.add('theme-anim');
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => {
+      root.animate(
+        {clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]},
+        {duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)'}
+      );
+    }).catch(() => {});
+    t.finished.finally(() => root.classList.remove('theme-anim'));
   }
 
   /* ---------- toast + copy ---------- */

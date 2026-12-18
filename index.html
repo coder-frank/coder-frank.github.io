@@ -52,14 +52,29 @@
   </script>
   <script>
     try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+    /* intro: boot screen on the first visit of a session, hero entrance every visit */
+    (function(d){try{
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      d.classList.add('intro-pending');
+      if(!sessionStorage.getItem('booted'))d.classList.add('booting');
+      setTimeout(function(){d.classList.remove('booting','intro-pending')},5000); /* safety net */
+    }catch(e){}})(document.documentElement);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css?v=2026121804" />
+  <link rel="stylesheet" href="css/site.css?v=2026121806" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__term mono">
+      <p class="boot__cmd"><span class="boot__ps">$</span> <span id="bootCmd"></span><span class="boot__cur"></span></p>
+      <ol class="boot__out" id="bootOut"></ol>
+    </div>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <p class="boot__skip mono">press any key to skip</p>
+  </div>
 
   <header class="top">
     <div class="wrap top__in">
@@ -70,7 +85,8 @@
       <div class="top__actions">
         <button class="kbd-btn" id="openPalette" type="button" aria-label="Open command menu"><span>Jump to…</span><kbd>⌘K</kbd></button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
@@ -86,7 +102,7 @@
           <p class="status"><span class="dot dot--ok pulse"></span>open to work: roles &amp; contracts</p>
         </div>
       </div>
-      <h1 class="hero__name">Ebuka Mbanusi<span class="caret" aria-hidden="true"></span></h1>
+      <h1 class="hero__name" aria-label="Ebuka Mbanusi">Ebuka Mbanusi<span class="caret" aria-hidden="true"></span></h1>
       <p class="hero__lede">I build the parts of a product nobody sees until they break: <em>payment callbacks, queues, ledgers, sockets</em> and the deploys that carry them to production.</p>
       <p class="hero__body">Mostly Laravel, with React and React Native when the work reaches the screen. Since 2021 I have built wallets, payment gateways, ticketing, AI content pipelines, real-time chat and a multiplayer game server. The log below shows the kind of traffic they handle.</p>
       <div class="cta">
@@ -276,6 +292,6 @@
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/projects.js?v=2026121801"></script>
-  <script src="js/site.js?v=2026121803"></script>
+  <script src="js/site.js?v=2026121805"></script>
 </body>
 </html>
