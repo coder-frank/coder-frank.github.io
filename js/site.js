@@ -157,11 +157,24 @@
   });
   logEl.addEventListener('click', e => { const li = e.target.closest('li'); if (li) openService(li.dataset.id); });
 
+  /* ---------- screenshots ---------- */
+  // Framed screenshot of a live project (images from assets/work, made by tools/capture-work.sh)
+  function shotHTML(s, sizes) {
+    if (!s.shot) return '';
+    const host = s.url ? s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
+    const img = `<img src="assets/work/${s.shot}-800.webp" srcset="assets/work/${s.shot}-800.webp 800w, assets/work/${s.shot}.webp 1600w" sizes="${sizes}" width="1600" height="1000" loading="lazy" decoding="async" alt="${esc(s.name)} homepage">`;
+    const bar = `<span class="shot__bar" aria-hidden="true"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__url mono">${esc(host)}</span><span class="shot__go mono">visit ↗</span></span>`;
+    return s.url
+      ? `<a class="shot" href="${s.url}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} live site">${bar}<span class="shot__img">${img}</span></a>`
+      : `<div class="shot">${bar}<span class="shot__img">${img}</span></div>`;
+  }
+
   /* ---------- featured ---------- */
   $('#featured').innerHTML = S.filter(s => s.featured).map((s, i) => {
     const steps = s.flow.map((f, j) => `<div class="pipe__step"><b>0${j + 1}</b>${esc(f)}</div>`);
     const pipe = steps.map((st, j) => j < steps.length - 1 ? st + `<div class="pipe__wire" style="--d:${j * .45}s"></div>` : st).join('');
-    return `<article class="fcard reveal" id="cs-${s.id}">
+    return `<article class="fcard reveal${s.shot ? ' has-shot' : ''}" id="cs-${s.id}">
+      ${shotHTML(s, '(max-width: 760px) 100vw, 840px')}
       <div>
         <div class="fcard__meta"><span class="dot ${dotClass(s.status)}"></span>${String(i + 1).padStart(2, '0')} · ${esc(s.domain)} · ${STATUS[s.status]}</div>
         <h3>${esc(s.name)}</h3>
@@ -200,11 +213,14 @@
       s.repo && `<a href="${s.repo}" target="_blank" rel="noopener">Source ↗</a>`,
     ].filter(Boolean).join('');
     return `<details class="svc" id="svc-${s.id}" data-id="${s.id}">
-      <summary><span class="dot ${dotClass(s.status)}" title="${STATUS[s.status]}"></span><span class="svc__name">${esc(s.name)}</span><span class="svc__line">${esc(s.line)}</span><span class="svc__dom">${esc(s.domain)}</span></summary>
-      <div class="svc__body">
-        ${s.points ? `<ul>${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-        <div class="tags">${s.stack.map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag">${STATUS[s.status]}</span></div>
-        ${links ? `<div class="svc__links">${links}</div>` : `<span class="svc__priv">private repository · details on request</span>`}
+      <summary><span class="dot ${dotClass(s.status)}" title="${STATUS[s.status]}"></span><span class="svc__name">${esc(s.name)}${s.shot ? '<span class="svc__cam" title="Has a screenshot">◫</span>' : ''}</span><span class="svc__line">${esc(s.line)}</span><span class="svc__dom">${esc(s.domain)}</span></summary>
+      <div class="svc__body${s.shot ? ' has-shot' : ''}">
+        <div class="svc__info">
+          ${s.points ? `<ul>${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+          <div class="tags">${s.stack.map(t => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag">${STATUS[s.status]}</span></div>
+          ${links ? `<div class="svc__links">${links}</div>` : `<span class="svc__priv">private repository · details on request</span>`}
+        </div>
+        ${shotHTML(s, '(max-width: 760px) 100vw, 320px')}
       </div>
     </details>`;
   }
