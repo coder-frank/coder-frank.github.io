@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<!-- Source for assets/share/og.png (1200x630). Rebuild with: tools/build-assets.sh -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{background:#0a0b0d;color:#ecebe6;font-family:"Geist",sans-serif;position:relative;padding:64px 72px}
+  body::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(600px 380px at 92% 8%,rgba(94,224,138,.10),transparent 70%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 32px;pointer-events:none}
+  .mono{font-family:"Geist Mono",monospace}
+  .top{display:flex;align-items:center;gap:18px}
+  .top img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid #2e333b}
+  .top p{font-size:19px;color:#8b9099}
+  .pill{display:inline-flex;align-items:center;gap:9px;margin-top:4px;font-size:17px;color:#ecebe6;font-family:"Geist",sans-serif}
+  .dot{width:9px;height:9px;border-radius:50%;background:#5ee08a;box-shadow:0 0 0 4px rgba(94,224,138,.18)}
+  h1{font-size:104px;line-height:.95;letter-spacing:-.055em;font-weight:600;margin-top:38px}
+  h1 i{display:inline-block;width:9px;height:80px;background:#5ee08a;margin-left:8px;vertical-align:-4px}
+  .lede{font-family:"Instrument Serif",serif;font-size:38px;line-height:1.2;margin-top:22px;max-width:780px}
+  .lede em{color:#5ee08a}
+  .log{position:absolute;left:72px;right:72px;bottom:56px;border:1px solid #22262d;border-radius:12px;background:#101216;padding:14px 20px;font-size:17px;line-height:1.85}
+  .log div{display:grid;grid-template-columns:62px 48px 1fr 150px;gap:14px;white-space:nowrap}
+  .m{color:#6aa8ff}.s{color:#5ee08a}.p{color:#ecebe6}.n{color:#5ee08a;text-align:right}
+  .url{position:absolute;right:72px;top:70px;font-size:19px;color:#8b9099}
+</style>
+</head>
+<body>
+  <div class="top">
+    <img src="../assets/avatar.jpg" alt="" />
+    <div>
+      <p class="mono">backend engineer · lagos, ng</p>
+      <span class="pill"><span class="dot"></span>open to work</span>
+    </div>
+  </div>
+  <span class="url mono">coder-frank.github.io</span>
+  <h1>Ebuka Mbanusi<i></i></h1>
+  <p class="lede">Laravel APIs, <em>payments, queues &amp; real-time systems</em>.<br />45+ products shipped since 2021.</p>
+  <div class="log mono">
+    <div><span class="m">POST</span><span class="s">200</span><span class="p">/v1/webhooks/paystack · normalized → queued</span><span class="n">Veyqo</span></div>
+    <div><span class="m">POST</span><span class="s">200</span><span class="p">/api/v1/apps/7/publish · build queued (eas)</span><span class="n">FlowEngine</span></div>
+  </div>
+</body>
+</html>

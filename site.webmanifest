@@ -1,0 +1,13 @@
+{
+  "name": "Ebuka Mbanusi — Backend Engineer",
+  "short_name": "ebuka.dev",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0b0d",
+  "theme_color": "#0a0b0d",
+  "icons": [
+    { "src": "/assets/icons/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/assets/icons/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/assets/icons/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

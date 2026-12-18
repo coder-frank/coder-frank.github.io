@@ -193,6 +193,58 @@
   }), {rootMargin: '-45% 0px -50% 0px'});
   ['work', 'registry', 'stack', 'changelog', 'contact'].forEach(id => secIO.observe(document.getElementById(id)));
 
+  /* ---------- résumé viewer (PDF.js, loaded on first open) ---------- */
+  const CV_URL = 'assets/Ebuka_Mbanusi_Resume.pdf?v=2026121801';
+  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  const cv = $('#cv'), cvPages = $('#cvPages'), cvMeta = $('#cvMeta');
+  let cvRendered = null;
+  async function renderCV() {
+    cvPages.innerHTML = '<div class="cv__skel"></div>';
+    const pdfjs = await import(PDFJS + 'pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+    const doc = await pdfjs.getDocument(CV_URL).promise;
+    cvMeta.textContent = `${doc.numPages} pages · PDF`;
+    cvPages.innerHTML = '';
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      const base = page.getViewport({scale: 1});
+      const vp = page.getViewport({scale: (820 / base.width) * dpr});
+      const wrap = document.createElement('div');
+      wrap.className = 'cv__page'; wrap.dataset.n = `${n} / ${doc.numPages}`;
+      wrap.style.animationDelay = (n - 1) * 60 + 'ms';
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      wrap.appendChild(canvas); cvPages.appendChild(wrap);
+      await page.render({canvasContext: canvas.getContext('2d'), viewport: vp}).promise;
+      // keep links in the PDF clickable
+      const annots = await page.getAnnotations();
+      annots.filter(a => a.subtype === 'Link' && a.url).forEach(a => {
+        const [x1, y1, x2, y2] = a.rect, W = base.width, H = base.height;
+        const l = document.createElement('a');
+        l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; l.setAttribute('aria-label', a.url);
+        l.style.cssText = `position:absolute;left:${x1 / W * 100}%;top:${(H - y2) / H * 100}%;width:${(x2 - x1) / W * 100}%;height:${(y2 - y1) / H * 100}%`;
+        wrap.appendChild(l);
+      });
+    }
+  }
+  function openCV() {
+    document.body.classList.add('cv-open');
+    cv.showModal(); $('#cvClose').focus();
+    if (!cvRendered) cvRendered = renderCV().catch(() => {
+      cvRendered = null;
+      cvMeta.textContent = '';
+      cvPages.innerHTML = `<p class="cv__err">Couldn’t load the preview. <a href="${CV_URL}" target="_blank" rel="noopener">Open the PDF ↗</a></p>`;
+    });
+  }
+  $('#cvClose').addEventListener('click', () => cv.close());
+  cv.addEventListener('close', () => document.body.classList.remove('cv-open'));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-resume]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); openCV();
+  });
+
   /* ---------- command palette ---------- */
   const pal = $('#palette'), pin = $('#paletteInput'), plist = $('#paletteList');
   const go = id => () => document.getElementById(id).scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
@@ -204,7 +256,7 @@
     {t:'Changelog', k:'section', run:go('changelog')},
     {t:'Contact', k:'section', run:go('contact')},
     {t:'Copy email address', k:'action', run:() => copy('frankemmanuel249@gmail.com')},
-    {t:'Open résumé (PDF)', k:'action', run:() => open('assets/Ebuka_Mbanusi_Resume.pdf', '_blank')},
+    {t:'View résumé', k:'action', run:openCV},
     {t:'Toggle light / dark', k:'action', run:toggleTheme},
     {t:'GitHub profile', k:'link', run:() => open('https://github.com/coder-frank', '_blank')},
     {t:'LinkedIn', k:'link', run:() => open('https://www.linkedin.com/in/kcoder', '_blank')},

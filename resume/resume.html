@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ebuka Francis Mbanusi — Résumé</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet" />
+<!-- Source for assets/Ebuka_Mbanusi_Resume.pdf. Rebuild with: resume/build.sh -->
+<style>
+  @page{size:A4;margin:11mm 13mm 10mm}
+  :root{--ink:#16171a;--muted:#5d626b;--faint:#8e929a;--line:#e3e0d8;--accent:#13874a;--chip:#f1efe9}
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;color:var(--ink);font:8.6pt/1.42 "Geist",system-ui,sans-serif}
+  @media screen{body{background:#e9e7e1;padding:28px 0}.sheet{width:210mm;margin:0 auto;background:#fff;padding:13mm 14mm;box-shadow:0 10px 40px rgba(0,0,0,.12)}}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"Geist Mono",ui-monospace,monospace}
+  h1,h2,h3,p{margin:0}
+
+  /* header */
+  header{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:end;padding-bottom:4.5mm;border-bottom:1.4pt solid var(--ink)}
+  h1{font:400 30pt/0.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+  .role{margin-top:2.2mm;font-size:10.2pt;font-weight:500}
+  .role span{color:var(--accent)}
+  .contact{text-align:right;font-size:8pt;line-height:1.6;color:var(--muted)}
+  .contact b{color:var(--ink);font-weight:500}
+  .avail{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:500}
+  .avail::before{content:"";width:5.5px;height:5.5px;border-radius:50%;background:var(--accent)}
+
+  .summary{margin-top:3.5mm;font-size:9.3pt;line-height:1.5;max-width:178mm}
+  .summary em{font-style:normal;font-weight:600}
+
+  /* impact strip */
+  .impact{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.5mm;border:0.8pt solid var(--line);border-radius:6px}
+  .impact div{padding:2.2mm 3.2mm;border-right:0.8pt solid var(--line)}
+  .impact div:last-child{border-right:0}
+  .impact b{display:block;font:400 17pt/1 "Instrument Serif",serif;color:var(--ink)}
+  .impact span{font-size:7.4pt;color:var(--muted);line-height:1.3;display:block;margin-top:1mm}
+
+  /* sections */
+  section{margin-top:4.2mm}
+  h2{display:flex;align-items:center;gap:3mm;font:500 7.4pt/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:2.6mm}
+  h2::after{content:"";flex:1;height:0.8pt;background:var(--line)}
+
+  /* roles */
+  .job{display:grid;grid-template-columns:1fr auto;column-gap:4mm;margin-bottom:2.4mm}
+  .job h3{font-size:9.8pt;font-weight:600}
+  .job h3 span{font-weight:400;color:var(--muted)}
+  .job .when{font-size:7.8pt;color:var(--muted);padding-top:.6mm}
+  .job ul{grid-column:1/-1}
+  ul{margin:1.2mm 0 0;padding-left:3.6mm}
+  li{margin:.5mm 0;padding-left:.6mm}
+  li::marker{color:var(--accent);font-size:.8em}
+
+  /* projects */
+  .group{font:500 7.2pt/1 "Geist Mono",monospace;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;margin:3mm 0 1.3mm;break-after:avoid}
+  .group:first-of-type{margin-top:0}
+  .proj{display:grid;grid-template-columns:35mm 1fr;column-gap:4mm;padding:1.3mm 0;border-top:0.6pt solid var(--line);break-inside:avoid}
+  .proj:first-of-type{border-top:0}
+  .proj .name{font-weight:600;font-size:9.2pt;line-height:1.3}
+  .proj .name small{display:block;font:400 7pt/1.4 "Geist Mono",monospace;color:var(--muted);margin-top:.5mm}
+  .live{display:inline-block;font:500 6.4pt/1 "Geist Mono",monospace;color:#fff;background:var(--accent);border-radius:3px;padding:1.1pt 3pt 1pt;margin-left:1.2mm;vertical-align:1pt;letter-spacing:.04em}
+  .proj p{color:var(--ink)}
+  .proj p + p{margin-top:.6mm}
+  .stack{font:7.2pt/1.4 "Geist Mono",monospace;color:var(--muted)}
+
+  .more{margin-top:2mm;font-size:8.2pt;color:var(--muted)}
+  .more a{color:var(--accent);font-weight:500}
+
+  /* bottom grid */
+  .two{display:grid;grid-template-columns:1.25fr 1fr;gap:7mm}
+  dl.skills{margin:0}
+  dl.skills div{display:grid;grid-template-columns:25mm 1fr;gap:3mm;padding:.9mm 0;border-top:0.6pt solid var(--line)}
+  dl.skills div:first-child{border-top:0}
+  dt{font:500 7.4pt/1.5 "Geist Mono",monospace;color:var(--muted)}
+  dd{margin:0}
+  .plain{list-style:none;padding:0;margin:0}
+  .plain li{padding:0;margin:0 0 1.6mm}
+  .plain b{font-weight:600}
+  .plain span{color:var(--muted)}
+  .page-break{break-before:page}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <div>
+    <h1>Ebuka Francis Mbanusi</h1>
+    <p class="role">Backend Engineer <span>·</span> Laravel, payments &amp; real-time systems</p>
+  </div>
+  <div class="contact">
+    <span class="avail">Open to full-time, contract &amp; remote</span><br />
+    <a href="mailto:frankemmanuel249@gmail.com"><b>frankemmanuel249@gmail.com</b></a><br />
+    <a href="https://coder-frank.github.io">coder-frank.github.io</a> · <a href="https://github.com/coder-frank">github.com/coder-frank</a><br />
+    <a href="https://www.linkedin.com/in/kcoder">linkedin.com/in/kcoder</a> · Lagos, Nigeria (UTC+1)
+  </div>
+</header>
+
+<p class="summary">Backend engineer who has built or worked on <em>45+ products since 2021</em>: wallets and payment gateways that move real money, multi-tenant SaaS, AI content pipelines and real-time systems. I own the backend end to end, from the data model and API to queues, webhooks, the deploy pipeline and the handover document, and I write it so it keeps running after I leave.</p>
+
+<div class="impact">
+  <div><b>45+</b><span>products built or worked on, across fintech, SaaS, commerce &amp; health</span></div>
+  <div><b>5</b><span>live in production: Veyqo, SolexTrade, FlowEngine, GatePass.ng, Prestige</span></div>
+  <div><b>6</b><span>payment rails integrated: Paystack, Flutterwave, Stripe, PayPal, Mollie, crypto</span></div>
+  <div><b>5+ yrs</b><span>shipping Laravel backends, plus React, React Native &amp; Python</span></div>
+</div>
+
+<section>
+  <h2>Experience</h2>
+  <div class="job">
+    <h3>Founder &amp; Backend Lead <span>· SolexTrade, ResalePlaza, HostAm, KodaPay</span></h3>
+    <span class="when mono">2023 — present</span>
+    <ul>
+      <li>Designed the money layer for several fintech and marketplace products: wallets, ledgers, escrow, payouts and reconciliation, with every deposit confirmed by a verified webhook.</li>
+      <li>Owned production: Linux servers, SSL, backups, alerts, queue workers and GitHub Actions deploys. Wrote handover docs covering operations and the rules that protect money.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <h3>Freelance Backend Engineer <span>· clients in fintech, SaaS, property, health &amp; e-commerce</span></h3>
+    <span class="when mono">2021 — present</span>
+    <ul>
+      <li>Delivered Laravel APIs, admin panels, auth/RBAC, payment flows, reporting and background jobs, often as the only backend engineer on the team.</li>
+      <li>Built Expo / React Native and Flutter apps on top of those APIs, and set up CI/CD and containerised deploys on AWS, VPS and shared hosting.</li>
+      <li>Added AI to products: multi-provider LLM generation (OpenAI, Gemini, Claude), intent classification for voice calls, and Python / MT5 trading automation.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Selected work</h2>
+
+  <p class="group">Payments &amp; fintech</p>
+  <div class="proj">
+    <div class="name">Veyqo<span class="live">LIVE</span><small>veyqo.org</small></div>
+    <div><p>Payment orchestration: one API in front of many payment providers. Built the merchant, dashboard and admin APIs and the provider webhook ingress. Provider events are normalized into one canonical payload and delivered to merchants through queued, retried webhooks, so a slow endpoint never blocks an inbound callback.</p>
+    <p class="stack">Laravel 13 · PHP 8.4 · MySQL · Redis · queues · Sanctum · React</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">SolexTrade<span class="live">LIVE</span><small>fintech app</small></div>
+    <div><p>Backend for naira wallets, crypto, gift cards, bills, transfers and USD cards. Webhook-verified deposits, transaction ledger, scheduled jobs, rate and approval admin, and a React Native app. Wrote the operations handover.</p>
+    <p class="stack">Laravel · Passport · MySQL · scheduler · React Native</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">KodaPay<small>payments suite</small></div>
+    <div><p>Virtual accounts, USD bank details, QR payments and a Flutter app, plus a crypto payment gateway for businesses with API keys, whitelisted withdrawal addresses and signed webhook delivery.</p>
+    <p class="stack">Laravel · React · Flutter · crypto networks</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">WipPay · Tovajo<small>P2P &amp; group savings</small></div>
+    <div><p>WipPay: P2P exchange where funds are locked in escrow while an order is open, with appeals and settlement. Tovajo: Ajo circles and shared savings goals in a monorepo (Laravel API, React site and admin, shared design system), kept in sandbox mode until launch-ready.</p>
+    <p class="stack">Laravel 13 · Reverb · React + TS · Expo · Pusher</p></div>
+  </div>
+
+  <p class="group">SaaS &amp; AI</p>
+  <div class="proj">
+    <div class="name">FlowEngine<span class="live">LIVE</span><small>app builder</small></div>
+    <div><p>Multi-tenant mobile app builder. Organizations design screens, publish versioned apps, and trigger native builds on Expo EAS with submission to their own App Store and Play accounts. OTP confirmation for sensitive actions, plus audit logs.</p>
+    <p class="stack">Laravel 12 · Sanctum · React · Expo EAS · multi-tenant</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">Apollo Caller<small>call-center SaaS</small></div>
+    <div><p>Multi-tenant call center: CRM, lead enrichment, versioned voice flows over Twilio, OpenAI intent routing, live human handoff through a Node media bridge, and Mollie billing with an hour ledger.</p>
+    <p class="stack">Laravel 13 · React 19 · Twilio · OpenAI · Node/TS</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">LaunchMax AI<small>content generation</small></div>
+    <div><p>Turns one product brief into 42 content formats. Built a provider-agnostic AI layer (OpenAI, Gemini, Claude), an append-only credit ledger with row-locked spending, and Stripe + PayPal subscriptions.</p>
+    <p class="stack">Laravel 12 · React 19 · Stripe · PayPal</p></div>
+  </div>
+
+  <p class="group">Real-time</p>
+  <div class="proj">
+    <div class="name">Project Lagos<small>multiplayer game</small></div>
+    <div><p>Browser-based multiplayer open-world RPG. Authoritative realtime server in Node, a shared Zod protocol between client and server, a Laravel 13 API for persistent systems, and a Babylon.js client.</p>
+    <p class="stack">TypeScript · Node ws · Laravel 13 · Babylon.js · MySQL · Redis</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">Passerby<small>anonymous chat</small></div>
+    <div><p>Random stranger chat with no accounts and no database. Sessions live in Redis, pairing is an atomic Lua script, and messages go over Reverb WebSockets and are never stored.</p>
+    <p class="stack">Laravel 13 · Reverb · Redis · Lua</p></div>
+  </div>
+
+  <p class="group">Commerce, property &amp; marketplaces</p>
+  <div class="proj">
+    <div class="name">GatePass.ng<span class="live">LIVE</span><small>gatepass.ng</small></div>
+    <div><p>Event ticketing with inventory locks so ticket tiers never oversell, verified Paystack payments, QR issuing and gate check-in, and organizer payouts.</p>
+    <p class="stack">Laravel · Paystack · MySQL · QR</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">Prestige<span class="live">LIVE</span><small>Prestige Properties · real estate</small></div>
+    <div><p>Real-estate marketplace: agent KYC, lead unlocks, inspection bookings, offers, commissions and payouts, with admin permissions down to page and action. Set up GitHub Actions SSH deploys and fixed production routing.</p>
+    <p class="stack">Laravel · MySQL · Expo · GitHub Actions</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">ResalePlaza · AdClickGo<small>marketplace &amp; ad network</small></div>
+    <div><p>ResalePlaza: multi-vendor marketplace with vendor order splitting, escrow released on buyer confirmation, and disputes. AdClickGo: ad network with Redis-cached click tracking and rotators, ad packs and payouts.</p>
+    <p class="stack">Laravel · Redis · React · RBAC</p></div>
+  </div>
+
+  <p class="group">Health, education &amp; automation</p>
+  <div class="proj">
+    <div class="name">Health &amp; edu<small>registries &amp; LMS</small></div>
+    <div><p>Stroke Registry for hospitals (clinical forms with conditional logic, audit trail, exports). Nurse Connector (booking dispatch, disputes and a built-in LMS). StudyHub (timed exam sessions and AI study tasks).</p>
+    <p class="stack">Laravel 12 · Blade · Tailwind · LLM APIs</p></div>
+  </div>
+  <div class="proj">
+    <div class="name">Goldbot<small>trading automation</small></div>
+    <div><p>Intraday gold bot for MetaTrader 5 with hard risk rules: a broker-side stop on every trade, flat by 20:30 UTC daily, and live trading refused until a human approves the exact configuration.</p>
+    <p class="stack">Python · MetaTrader 5 · backtesting</p></div>
+  </div>
+  <p class="more">Plus 25+ more: Papervaro (PDF SaaS), TaleFlux (AI video studio), Answer24 (cashback marketplace), HostAm, Sole Capsule, ChatInfra, U&amp;I and others. Full registry at <a href="https://coder-frank.github.io/#registry">coder-frank.github.io</a>.</p>
+</section>
+
+<section>
+  <div class="two">
+    <div>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Backend</dt><dd>PHP 8.4, Laravel 10–13, REST / OpenAPI, Sanctum &amp; Passport, queues, scheduler, Reverb, RBAC</dd></div>
+        <div><dt>Payments</dt><dd>Paystack, Flutterwave, Stripe, PayPal, Mollie, crypto; ledgers, escrow, idempotent webhooks</dd></div>
+        <div><dt>Data</dt><dd>MySQL, PostgreSQL, Redis (incl. Lua), S3 / MinIO, schema design</dd></div>
+        <div><dt>Front &amp; mobile</dt><dd>TypeScript, React 19, Vite, Tailwind, React Native / Expo, Flutter</dd></div>
+        <div><dt>Real-time</dt><dd>WebSockets, Laravel Reverb, Pusher, Node <span class="mono">ws</span>, Twilio voice</dd></div>
+        <div><dt>AI &amp; automation</dt><dd>OpenAI, Gemini, Claude APIs, Python, FastAPI, MetaTrader 5, Telegram bots</dd></div>
+        <div><dt>Infra</dt><dd>Linux, Nginx, Docker, AWS, GitHub Actions, Vercel, Cloudflare</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <ul class="plain">
+        <li><b>B.Sc. Computer Science</b> <span>· in progress</span></li>
+        <li><b>ALX Software Engineering</b> <span>· C, Unix, systems &amp; DevOps; wrote a shell and printf from scratch</span></li>
+      </ul>
+      <h2 style="margin-top:4.5mm">Certifications</h2>
+      <ul class="plain">
+        <li><b>Laravel</b> <span>· TestDome</span></li>
+        <li><b>Web development</b> <span>· SoloLearn; Physical Learning Center</span></li>
+      </ul>
+      <h2 style="margin-top:4.5mm">How I work</h2>
+      <ul class="plain">
+        <li><b>Money moves once.</b> <span>Verified callbacks, idempotent handlers, locked ledgers.</span></li>
+        <li><b>Slow work goes to a queue.</b> <span>Fast responses, retries, failures recorded.</span></li>
+        <li><b>Production is part of the job.</b> <span>CI/CD, logs and a written handover.</span></li>
+      </ul>
+      <p class="more" style="margin-top:3mm">Off the keyboard: chess, football, gaming.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
