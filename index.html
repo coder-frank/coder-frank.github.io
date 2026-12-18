@@ -1,699 +1,230 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ebuka Francis Mbanusi — Backend Engineer</title>
+  <meta name="description" content="Ebuka Francis Mbanusi, backend engineer in Lagos. Laravel APIs, payment infrastructure, queues, real-time systems and the 45+ products I have built or shipped." />
+  <link rel="canonical" href="https://coder-frank.github.io/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Ebuka Francis Mbanusi" />
+  <meta name="theme-color" content="#0a0b0d" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ebuka Francis Mbanusi" />
+  <meta property="og:title" content="Ebuka Mbanusi — Backend engineer" />
+  <meta property="og:description" content="Laravel APIs, payments and webhooks, queues and real-time systems. 45+ products built or shipped." />
+  <meta property="og:url" content="https://coder-frank.github.io/" />
+  <meta property="og:image" content="https://coder-frank.github.io/assets/share/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mbanusiF" />
+  <meta name="twitter:image" content="https://coder-frank.github.io/assets/share/og-image.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Ebuka Francis Mbanusi","jobTitle":"Backend Engineer",
+   "email":"mailto:frankemmanuel249@gmail.com","url":"https://coder-frank.github.io/",
+   "sameAs":["https://github.com/coder-frank","https://x.com/mbanusiF","https://www.linkedin.com/in/kcoder"],
+   "knowsAbout":["Laravel","PHP","MySQL","Redis","AWS","Docker","APIs","Webhooks","CI/CD","React Native"],
+   "address":{"@type":"PostalAddress","addressLocality":"Lagos","addressCountry":"NG"}}
+  </script>
+  <script>
+    try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=2026121801" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <title>Ebuka Francis Mbanusi — Backend Developer</title>
-    <meta name="description" content="Backend engineer Ebuka Francis Mbanusi. Selected Laravel, payment infrastructure, API and DevOps projects, with in-depth engineering case studies." />
-    <link rel="canonical" href="https://coder-frank.github.io/" />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Mbanusi Ebuka Francis" />
-    <meta name="keywords" content="Backend Developer, Laravel, PHP, MySQL, Redis, AWS, Docker, REST APIs, React Native, Expo, CI/CD, Lagos, Nigeria" />
-    <meta name="theme-color" content="#0C111B" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
-
-    <!-- CSS libs -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
-
-    <!-- Portfolio CSS -->
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/editorial.css?v=20261110-icons" />
-    <link rel="stylesheet" href="css/layout.css?v=20261110-layout1" />
-
-    <!-- Favicons -->
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Mbanusi Ebuka Francis — Backend Developer" />
-    <meta property="og:title" content="Backend & Full-Stack Engineer — Laravel, Payments, React & DevOps" />
-    <meta property="og:description" content="Production-grade backends + mobile apps: auth, payments, queues, webhooks, dashboards, CI/CD." />
-    <meta property="og:url" content="https://coder-frank.github.io/" />
-    <meta property="og:image" content="https://coder-frank.github.io/assets/share/og-image.jpg" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mbanusi Ebuka Francis — Backend Developer" />
-    <meta name="twitter:description" content="Laravel, React, payment infrastructure, APIs, cloud deployment and detailed technical case studies." />
-    <meta name="twitter:site" content="@mbanusiF" />
-    <meta name="twitter:creator" content="@mbanusiF" />
-    <meta name="twitter:image" content="https://coder-frank.github.io/assets/share/og-image.jpg" />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mbanusi Ebuka Francis",
-        "jobTitle": "Backend Developer",
-        "email": "mailto:frankemmanuel249@gmail.com",
-        "url": "https://coder-frank.github.io/",
-        "sameAs": [
-          "https://github.com/coder-frank",
-          "https://x.com/mbanusiF",
-          "https://www.linkedin.com/in/kcoder"
-        ],
-        "knowsAbout": ["Laravel","PHP","MySQL","Redis","AWS","Docker","APIs","CI/CD","React Native","Expo"],
-        "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
-      }
-    </script>
-
-    <!-- Theme: apply before paint to avoid flash -->
-    <script>
-      try {
-        const gc = n => document.cookie.split(';').map(c=>c.trim()).find(c=>c.startsWith(n+'='))?.split('=')[1]||null;
-        let s = localStorage.getItem('theme') || gc('theme') || 'dark';
-        if (!['light','dark'].includes(s)) s = 'dark';
-        document.documentElement.setAttribute('data-theme', s);
-        document.documentElement.setAttribute('data-bs-theme', s);
-      } catch(e) {}
-    </script>
-  </head>
-
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Scroll progress bar -->
-    <div id="scroll-progress" aria-hidden="true"></div>
-
-    <!-- ===== NAV ===== -->
-    <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
-          <span class="brand-dot"></span>
-          <span>Ebuka<span class="dot">.</span>dev</span>
-          <span class="brand-caption d-none d-xl-inline">Backend engineer / Lagos</span>
-        </a>
-
-        <div class="d-lg-none ms-auto d-flex align-items-center gap-2">
-          <a class="mobile-cv" href="assets/Ebuka_Mbanusi_Resume.pdf" target="_blank" rel="noopener" aria-label="Open resume PDF">CV <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          <button id="themeToggleMobile" class="theme-toggle" aria-label="Toggle theme">
-            <i class="fa-solid fa-sun icon-sun"></i>
-            <i class="fa-solid fa-moon icon-moon"></i>
-          </button>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbars" aria-controls="navbars" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-        </div>
-
-        <div class="collapse navbar-collapse" id="navbars">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
-            <li class="nav-item"><a class="nav-link" href="#projects" data-nav>Work</a></li>
-            <li class="nav-item"><a class="nav-link" href="#approach" data-nav>Approach</a></li>
-            <li class="nav-item"><a class="nav-link" href="#skills" data-nav>Stack</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about" data-nav>About</a></li>
-            <li class="nav-item"><a class="nav-link" href="#experience" data-nav>Experience</a></li>
-            
-            <li class="nav-item"><a class="nav-link" href="#contact" data-nav>Contact</a></li>
-          </ul>
-          <div class="d-none d-lg-flex align-items-center gap-2 ms-3 nav-actions">
-            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-              <i class="fa-solid fa-sun icon-sun"></i>
-              <i class="fa-solid fa-moon icon-moon"></i>
-            </button>
-            <button class="btn btn-sm btn-primary px-3" data-bs-toggle="modal" data-bs-target="#resumeModal">
-              <i class="fa-solid fa-file-lines me-1"></i> Resume
-            </button>
-            <a class="btn btn-sm btn-outline px-3" href="#contact">
-              <i class="fa-solid fa-paper-plane me-1"></i> Hire Me
-            </a>
-          </div>
-        </div>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="#" aria-label="Home"><span class="dot dot--ok"></span><span>ebuka<span class="muted">.dev</span></span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#work">Work</a><a href="#registry">Registry</a><a href="#stack">Stack</a><a href="#changelog">Changelog</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="top__actions">
+        <button class="kbd-btn" id="openPalette" type="button" aria-label="Open command menu"><span>Jump to…</span><kbd>⌘K</kbd></button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
       </div>
-    </nav>
+    </div>
+  </header>
 
-    <!-- ===== HERO: Systems masthead ===== -->
-    <header id="hero" class="hero systems-hero">
-      <div class="container">
-        <div class="systems-masthead">
-          <span>PORTFOLIO / SOFTWARE ENGINEERING</span>
-          <span>LAGOS, NIGERIA <span aria-hidden="true">·</span> 2026</span>
-        </div>
-        <div class="systems-hero-grid">
-          <div class="systems-hero-copy">
-            <p class="systems-kicker"><span class="availability-dot" aria-hidden="true"></span> Open to backend &amp; full-stack opportunities</p>
-            <h1 class="systems-title">Good software has <span>a strong backend.</span></h1>
-            <p class="systems-description">I’m Ebuka, a Laravel-focused engineer who builds payment integrations, reliable APIs, background jobs and the infrastructure around them. I care about what happens after a product ships.</p>
-            <div class="systems-actions">
-              <a href="#projects" class="btn btn-primary systems-primary">View selected work <i class="fa-solid fa-arrow-down-right" aria-hidden="true"></i></a>
-              <a href="assets/Ebuka_Mbanusi_Resume.pdf" class="systems-text-link" target="_blank" rel="noopener noreferrer">Read my résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <button id="copyEmailBtn" class="systems-text-link" type="button" aria-label="Copy email address"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy email</button>
-            </div>
-          </div>
-          <aside class="systems-profile" aria-label="Engineering profile">
-            <div class="systems-profile-top">
-              <img src="assets/profile.jpg" alt="Portrait of Ebuka Francis Mbanusi" width="92" height="92" fetchpriority="high" decoding="async">
-              <div><span class="systems-overline">THE ENGINEER</span><strong>Ebuka Francis Mbanusi</strong><span>Backend / Full-stack</span></div>
-            </div>
-            <div class="systems-profile-intro">My work usually sits at the intersection of:</div>
-            <ol class="systems-focus">
-              <li><span>01</span><strong>Payments &amp; integrations</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></li>
-              <li><span>02</span><strong>APIs, queues &amp; data</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></li>
-              <li><span>03</span><strong>Deployments &amp; reliability</strong><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></li>
-            </ol>
-            <div class="systems-profile-bottom"><span class="availability-dot" aria-hidden="true"></span><span>Currently open to new work</span><span class="systems-profile-arrow">↗</span></div>
-          </aside>
-        </div>
-        <div class="systems-footerline"><span>BUILT WITH LARAVEL, REACT &amp; CURIOSITY</span><a href="#projects">EXPLORE THE WORK <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a></div>
-      </div>
-    </header>
-
-    <main id="main">
-
-      <!-- ===== PROJECTS ===== -->
-      <section id="projects" class="section work-section">
-        <div class="container">
-          <div class="work-heading">
-            <div class="work-heading-main"><span class="section-label">01 / THE WORK</span><h2 class="editorial-section-title">Selected systems. <em>Real decisions.</em></h2>
-              <p class="body-text">A selection of the platforms I’ve built, worked on, or helped take to production. The featured case studies explain the engineering behind the work.</p>
-            </div>
-            <div class="work-heading-side"><strong>12</strong><span>PROJECTS<br>4 CASE STUDIES</span></div>
-          </div>
-          <div class="project-filters" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All projects</button>
-            <button type="button" class="filter-btn" data-filter="fintech" aria-pressed="false">Fintech</button>
-            <button type="button" class="filter-btn" data-filter="saas" aria-pressed="false">SaaS</button>
-            <button type="button" class="filter-btn" data-filter="ecom" aria-pressed="false">Commerce</button>
-            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
-            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI</button>
-          </div>
-          <div id="projectGrid" class="work-grid" aria-live="polite">
-            <div class="project-item project-item--featured" data-tags="fintech saas">
-              <article class="casefile js-card" aria-label="Veyqo project">
-                <div class="casefile-information">
-                  <div class="casefile-meta"><span>01 / FEATURED WORK</span><span>PAYMENT INFRASTRUCTURE</span></div>
-                  <div class="casefile-body"><h3>Veyqo</h3><p>Connecting multiple payment providers through one integration layer, with normalized webhooks, background delivery and developer-facing workflows.</p></div>
-                  <div class="casefile-foot">
-                    <div class="casefile-tech"><span>Laravel</span><span>React</span><span>Queues</span></div>
-                    <div class="casefile-actions">
-                      <a href="case-studies/veyqo.html" class="casefile-link js-ext">Read case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                      <button type="button" class="casefile-detail js-details" data-project="veyqo" data-bs-toggle="modal" data-bs-target="#projectModal">Quick details <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-                    </div>
-                  </div>
-                </div>
-                <div class="casefile-diagram" role="img" aria-label="Conceptual workflow for Veyqo, not an application screenshot">
-                  <div class="diagram-head"><span>PROVIDER ORCHESTRATION</span><span>ARCHITECTURE / 01</span></div>
-                  <div class="diagram-sequence"><div class="diagram-node"><span class="diagram-node-count">01</span><strong>Provider event</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">02</span><strong>Event normalization</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">03</span><strong>Customer endpoint</strong></div></div>
-                  <div class="diagram-foot"><span>CONCEPTUAL FLOW · NOT SCREENSHOT</span><span>In development</span></div>
-                </div>
-              </article>
-            </div>
-            <div class="project-item project-item--featured" data-tags="saas">
-              <article class="casefile js-card" aria-label="Tovajo project">
-                <div class="casefile-information">
-                  <div class="casefile-meta"><span>02 / FEATURED WORK</span><span>GROUP MANAGEMENT</span></div>
-                  <div class="casefile-body"><h3>Tovajo</h3><p>A platform for organizers and members, with structured group workflows, Laravel APIs, permissions and notifications.</p></div>
-                  <div class="casefile-foot">
-                    <div class="casefile-tech"><span>Laravel</span><span>REST APIs</span><span>Notifications</span></div>
-                    <div class="casefile-actions">
-                      <a href="case-studies/tovajo.html" class="casefile-link js-ext">Read case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                      <button type="button" class="casefile-detail js-details" data-project="tovajo" data-bs-toggle="modal" data-bs-target="#projectModal">Quick details <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-                    </div>
-                  </div>
-                </div>
-                <div class="casefile-diagram" role="img" aria-label="Conceptual workflow for Tovajo, not an application screenshot">
-                  <div class="diagram-head"><span>GROUP WORKFLOWS</span><span>ARCHITECTURE / 02</span></div>
-                  <div class="diagram-sequence"><div class="diagram-node"><span class="diagram-node-count">01</span><strong>Organizer</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">02</span><strong>Groups &amp; roles</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">03</span><strong>Member actions</strong></div></div>
-                  <div class="diagram-foot"><span>CONCEPTUAL FLOW · NOT SCREENSHOT</span><span>In development</span></div>
-                </div>
-              </article>
-            </div>
-            <div class="project-item project-item--featured" data-tags="ecom saas">
-              <article class="casefile js-card" aria-label="ShopBonus project">
-                <div class="casefile-information">
-                  <div class="casefile-meta"><span>03 / FEATURED WORK</span><span>COMMERCE BACKEND</span></div>
-                  <div class="casefile-body"><h3>ShopBonus</h3><p>Backend contributions to an e-commerce platform, focusing on API flows, authentication, security controls and service integration.</p></div>
-                  <div class="casefile-foot">
-                    <div class="casefile-tech"><span>Laravel</span><span>Auth</span><span>Security</span></div>
-                    <div class="casefile-actions">
-                      <a href="case-studies/shopbonus.html" class="casefile-link js-ext">Read case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                      <button type="button" class="casefile-detail js-details" data-project="shopbonus" data-bs-toggle="modal" data-bs-target="#projectModal">Quick details <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-                    </div>
-                  </div>
-                </div>
-                <div class="casefile-diagram" role="img" aria-label="Conceptual workflow for ShopBonus, not an application screenshot">
-                  <div class="diagram-head"><span>APPLICATION SECURITY</span><span>ARCHITECTURE / 03</span></div>
-                  <div class="diagram-sequence"><div class="diagram-node"><span class="diagram-node-count">01</span><strong>API request</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">02</span><strong>Access controls</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">03</span><strong>Core services</strong></div></div>
-                  <div class="diagram-foot"><span>CONCEPTUAL FLOW · NOT SCREENSHOT</span><span>Backend contribution</span></div>
-                </div>
-              </article>
-            </div>
-            <div class="project-item project-item--featured" data-tags="saas">
-              <article class="casefile js-card" aria-label="Prestige Properties project">
-                <div class="casefile-information">
-                  <div class="casefile-meta"><span>04 / FEATURED WORK</span><span>REAL ESTATE</span></div>
-                  <div class="casefile-body"><h3>Prestige Properties</h3><p>Laravel backend and deployment work for a real-estate platform, from account flows to production routing and release automation.</p></div>
-                  <div class="casefile-foot">
-                    <div class="casefile-tech"><span>Laravel</span><span>MySQL</span><span>CI/CD</span></div>
-                    <div class="casefile-actions">
-                      <a href="case-studies/prestige.html" class="casefile-link js-ext">Read case study <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                      <button type="button" class="casefile-detail js-details" data-project="prestige" data-bs-toggle="modal" data-bs-target="#projectModal">Quick details <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-                    </div>
-                  </div>
-                </div>
-                <div class="casefile-diagram" role="img" aria-label="Conceptual workflow for Prestige Properties, not an application screenshot">
-                  <div class="diagram-head"><span>PLATFORM DELIVERY</span><span>ARCHITECTURE / 04</span></div>
-                  <div class="diagram-sequence"><div class="diagram-node"><span class="diagram-node-count">01</span><strong>Property portal</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">02</span><strong>Laravel services</strong></div><div class="diagram-link" aria-hidden="true"><span></span><i class="fa-solid fa-chevron-right"></i></div><div class="diagram-node"><span class="diagram-node-count">03</span><strong>Production</strong></div></div>
-                  <div class="diagram-foot"><span>CONCEPTUAL FLOW · NOT SCREENSHOT</span><span>Public website</span></div>
-                </div>
-              </article>
-            </div>
-            <div class="work-archive-heading"><span class="section-label">MORE WORK / 05—12</span><h3>Other projects</h3></div>
-            <div class="project-item project-item--archive" data-tags="fintech saas">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>05</span><span>FINTECH</span></div>
-                <div class="archive-entry-body"><h3>SolexTrade</h3><p>Trading, wallet management, payment webhooks and administrative workflows.</p><span class="archive-stack">Laravel / React Native / Webhooks</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="solextrade" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="saas fintech">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>06</span><span>TICKETING</span></div>
-                <div class="archive-entry-body"><h3>GatePass.ng</h3><p>Ticketing backend for event pages, payment processing, QR codes and gate validation.</p><span class="archive-stack">Laravel / MySQL / Payments</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="gatepass" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="js-ext" href="https://gatepass.ng" target="_blank" rel="noopener noreferrer">Visit <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="fintech ai">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>07</span><span>ANALYTICS</span></div>
-                <div class="archive-entry-body"><h3>Forex Analytics</h3><p>Forex analytics, MT5 data flows, performance reporting and signal workflows.</p><span class="archive-stack">Laravel / Python / MT5</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="forex_dashboard" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="mobile fintech">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>08</span><span>MOBILE</span></div>
-                <div class="archive-entry-body"><h3>WipPay Mobile</h3><p>Mobile wallet UI with secure authentication, transactions and API integration.</p><span class="archive-stack">React Native / Expo / APIs</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="wippay_mobile" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="ecom saas">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>09</span><span>E-COMMERCE</span></div>
-                <div class="archive-entry-body"><h3>ResalePlaza</h3><p>Marketplace workflows for vendors, escrow, orders and dispute management.</p><span class="archive-stack">Laravel / Escrow / RBAC</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="resaleplaza" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="saas">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>10</span><span>ADTECH</span></div>
-                <div class="archive-entry-body"><h3>AdClickGo</h3><p>Campaign tracking and analytics with redirects, caching and payout workflows.</p><span class="archive-stack">Laravel / Redis / Analytics</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="adclickgo" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="saas">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>11</span><span>DEVELOPER TOOLS</span></div>
-                <div class="archive-entry-body"><h3>HostAm</h3><p>Hosting platform with project storage, file management and GitHub integration.</p><span class="archive-stack">Laravel / S3 / GitHub OAuth</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="hostam" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-            <div class="project-item project-item--archive" data-tags="ai saas">
-              <article class="archive-entry js-card">
-                <div class="archive-entry-meta"><span>12</span><span>EDTECH</span></div>
-                <div class="archive-entry-body"><h3>StudyHub</h3><p>Study resources, progress tracking and personalized learning workflows.</p><span class="archive-stack">Laravel / AI / Notifications</span></div>
-                <div class="archive-entry-actions"><button type="button" class="js-details" data-project="studyhub" data-bs-toggle="modal" data-bs-target="#projectModal">Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== APPROACH ===== -->
-      <section id="approach" class="section section-compact" aria-labelledby="approachTitle"><div class="container">
-        <span class="section-label">02 / THE APPROACH</span><h2 id="approachTitle" class="editorial-section-title">The work behind <em>“it works”.</em></h2>
-        <p class="body-text mb-4">My backend focus is on sound architecture, reliable integrations and practical delivery.</p>
-        <div class="row g-3">
-          <div class="col-md-4"><div class="card-pro p-4 h-100"><i class="fa-solid fa-diagram-project approach-icon" aria-hidden="true"></i><h3 class="approach-title">Architecture</h3><p class="body-text mb-0">Domain services, API contracts, data models, authorization boundaries and provider integrations.</p></div></div>
-          <div class="col-md-4"><div class="card-pro p-4 h-100"><i class="fa-solid fa-shield-halved approach-icon" aria-hidden="true"></i><h3 class="approach-title">Reliability &amp; security</h3><p class="body-text mb-0">Webhook verification, idempotent processing strategies, queues, retries and rate limiting.</p></div></div>
-          <div class="col-md-4"><div class="card-pro p-4 h-100"><i class="fa-solid fa-rocket approach-icon" aria-hidden="true"></i><h3 class="approach-title">Production delivery</h3><p class="body-text mb-0">Git workflows, CI/CD, Linux infrastructure and systematic debugging of live deployments.</p></div></div>
-        </div></div></section>
-
-      <!-- ===== SKILLS ===== -->
-      <section id="skills" class="section">
-        <div class="container">
-          <div class="text-center mb-5 reveal">
-            <span class="section-label">03 / THE STACK</span>
-            <h2 class="mb-2 editorial-section-title">Tools I actually <em>work with.</em></h2>
-            <p class="body-text" style="max-width:480px;margin:0 auto;">
-              Laravel and API engineering first, with the tools to ship across the stack.
-            </p>
-          </div>
-
-          <div class="row g-3">
-            <div class="col-md-6 col-lg-4 reveal reveal-d1">
-              <div class="card-pro p-4 h-100">
-                <div class="skill-header mb-3">
-                  <div class="skill-icon"><i class="fa-brands fa-php"></i></div>
-                  <h6 class="mb-0">Languages</h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="chip"><i class="fa-brands fa-php"></i> PHP 8.2</span>
-                  <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
-                  <span class="chip"><i class="fa-brands fa-js"></i> JavaScript</span>
-                  <span class="chip"><i class="fa-brands fa-react"></i> React.js</span>
-                  <span class="chip"><i class="fa-solid fa-database"></i> SQL</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4 reveal reveal-d2">
-              <div class="card-pro p-4 h-100">
-                <div class="skill-header mb-3">
-                  <div class="skill-icon"><i class="fa-brands fa-laravel"></i></div>
-                  <h6 class="mb-0">Backend</h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="chip"><i class="fa-brands fa-laravel"></i> Laravel</span>
-                  <span class="chip"><i class="fa-solid fa-key"></i> Auth/RBAC</span>
-                  <span class="chip"><i class="fa-solid fa-bolt"></i> Queues</span>
-                  <span class="chip"><i class="fa-solid fa-plug"></i> Webhooks</span>
-                  <span class="chip"><i class="fa-solid fa-shield-halved"></i> Security</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4 reveal reveal-d3">
-              <div class="card-pro p-4 h-100">
-                <div class="skill-header mb-3">
-                  <div class="skill-icon"><i class="fa-brands fa-aws"></i></div>
-                  <h6 class="mb-0">Infra &amp; DevOps</h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="chip"><i class="fa-brands fa-aws"></i> AWS</span>
-                  <span class="chip"><i class="fa-brands fa-docker"></i> Docker</span>
-                  <span class="chip"><i class="fa-brands fa-git-alt"></i> GH Actions</span>
-                  <span class="chip"><i class="fa-solid fa-server"></i> Nginx</span>
-                  <span class="chip"><i class="fa-brands fa-linux"></i> Linux</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4 reveal reveal-d1">
-              <div class="card-pro p-4 h-100">
-                <div class="skill-header mb-3">
-                  <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
-                  <h6 class="mb-0">Databases &amp; Caching</h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="chip"><i class="fa-solid fa-database"></i> MySQL</span>
-                  <span class="chip"><i class="fa-solid fa-bolt"></i> Redis</span>
-                  <span class="chip"><i class="fa-solid fa-layer-group"></i> Schema Design</span>
-                  <span class="chip"><i class="fa-solid fa-chart-line"></i> Reporting</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4 reveal reveal-d2">
-              <div class="card-pro p-4 h-100">
-                <div class="skill-header mb-3">
-                  <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
-                  <h6 class="mb-0">Mobile (React Native)</h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="chip"><i class="fa-brands fa-react"></i> React Native</span>
-                  <span class="chip"><i class="fa-solid fa-mobile-screen-button"></i> Expo</span>
-                  <span class="chip"><i class="fa-solid fa-route"></i> Navigation</span>
-                  <span class="chip"><i class="fa-solid fa-wifi"></i> API Hooks</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4 reveal reveal-d3">
-              <div class="card-pro p-4 h-100">
-                <div class="skill-header mb-3">
-                  <div class="skill-icon"><i class="fa-solid fa-robot"></i></div>
-                  <h6 class="mb-0">AI &amp; Automation</h6>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
-                  <span class="chip"><i class="fa-solid fa-chart-line"></i> MT5</span>
-                  <span class="chip"><i class="fa-brands fa-telegram"></i> Bots</span>
-                  <span class="chip"><i class="fa-solid fa-robot"></i> LLM APIs</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== ABOUT ===== -->
-      <section id="about" class="section">
-        <div class="container">
-          <div class="row align-items-center g-5">
-            <div class="col-lg-7 reveal-left">
-              <span class="section-label">04 / ABOUT ME</span>
-              <h2 class="editorial-section-title">A little about <em>how I work.</em></h2>
-              <p class="body-text mb-3">I’m <strong>Ebuka Francis Mbanusi</strong>. Most of my time goes into Laravel backends: figuring out how data moves, getting payment callbacks right, making slow tasks asynchronous, and keeping applications dependable after deployment.</p>
-              <p class="body-text mb-0">I work across the stack when needed — React on the web, React Native on mobile, and Linux servers when software needs to reach production. I care about straightforward code and solving the actual problem.</p>
-            </div>
-
-            <div class="col-lg-5 reveal-right">
-              <div class="card-pro p-4 glow-card">
-                <p class="overline mb-3">Core Focus</p>
-                <ul class="list-check mb-0">
-                  <li>API design &amp; docs (OpenAPI / Swagger)</li>
-                  <li>Auth (Sanctum/Passport), roles &amp; permissions</li>
-                  <li>Payments &amp; webhooks (Paystack / Flutterwave / Stripe)</li>
-                  <li>Queues, jobs, schedulers, notifications (Mail/FCM)</li>
-                  <li>Mobile apps (React Native + Expo)</li>
-                  <li>AI &amp; automation workflows (Python + MT5)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== EXPERIENCE ===== -->
-      <section id="experience" class="section">
-        <div class="container">
-          <div class="mb-5 reveal">
-            <span class="section-label">05 / EXPERIENCE</span>
-            <h2 class="editorial-section-title">Learning by <em>shipping.</em></h2>
-          </div>
-
-          <div class="timeline">
-            <div class="timeline-item reveal">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card card-pro p-4">
-                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
-                  <h6 class="mb-0">Freelance Backend Developer — Laravel, AWS</h6>
-                  <span class="exp-badge">2021 — Present</span>
-                </div>
-                <ul class="list-check mb-0">
-                  <li>Built REST APIs, auth systems, payment flows, queues, reporting, and admin panels for multiple clients.</li>
-                  <li>Set up CI/CD pipelines, containerized deployments, and monitoring on AWS.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item reveal reveal-d1">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card card-pro p-4">
-                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
-                  <h6 class="mb-0">Founder / Backend Lead — SolexTrade, ResalePlaza, HostAm</h6>
-                  <span class="exp-badge">2023 — Present</span>
-                </div>
-                <ul class="list-check mb-0">
-                  <li>Designed wallets, escrow, orders, payouts, and RBAC admin tools across multiple platforms.</li>
-                  <li>Handled infra: SSL, backups, alerts, deploy pipelines, and zero-downtime practices.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item reveal reveal-d2">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card card-pro p-4">
-                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
-                  <h6 class="mb-0">Mobile Developer — React Native (Expo)</h6>
-                  <span class="exp-badge">2024 — Present</span>
-                </div>
-                <ul class="list-check mb-0">
-                  <li>Built Expo apps integrated with Laravel APIs — auth, wallets, notifications, and secure flows.</li>
-                  <li>Delivered polished UI screens, API error handling, and smooth navigation patterns.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item reveal reveal-d3">
-              <div class="timeline-dot"></div>
-              <div class="timeline-card card-pro p-4">
-                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
-                  <h6 class="mb-0">AI &amp; Automation — Python, MT5, Telegram Bots</h6>
-                  <span class="exp-badge">2024 — Present</span>
-                </div>
-                <ul class="list-check mb-0">
-                  <li>Integrated ML signals + news sentiment into automated trading workflows.</li>
-                  <li>Built Telegram bots, schedulers, reporting utilities, and LLM-powered pipelines.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== CONTACT ===== -->
-      <section id="contact" class="section">
-        <div class="container">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-7 reveal-left">
-              <span class="section-label">06 / GET IN TOUCH</span>
-              <h2 class="mb-3 editorial-section-title">Have a backend problem <em>worth solving?</em></h2>
-              <p class="body-text mb-4">
-                Open to backend roles and contracts. Best fit: Laravel APIs, payments/webhooks,
-                dashboards, queues, AWS deployments — and React Native apps connected to Laravel backends.
-              </p>
-
-              <div class="d-flex flex-wrap gap-2">
-                <a href="mailto:frankemmanuel249@gmail.com" class="btn btn-primary px-4">
-                  <i class="fa-solid fa-envelope me-2"></i>Email Me
-                </a>
-                <a href="https://github.com/coder-frank" class="btn btn-outline px-4" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github me-2"></i>GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/kcoder" class="btn btn-outline px-4" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-linkedin me-2"></i>LinkedIn
-                </a>
-                <a href="https://x.com/mbanusiF" class="btn btn-outline px-4" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-x-twitter me-2"></i>X
-                </a>
-              </div>
-
-              <div class="contact-mini mt-4">
-                <div class="mini-pill"><i class="fa-solid fa-location-dot"></i> Lagos, NG</div>
-                <div class="mini-pill"><i class="fa-solid fa-link"></i> coder-frank.github.io</div>
-                <div class="mini-pill open-pill"><span class="open-dot"></span> Open to work</div>
-              </div>
-            </div>
-
-            <div class="col-lg-5 reveal-right">
-              <div class="card-pro p-4 glow-card">
-                <p class="overline mb-4">Quick Snapshot</p>
-                <div class="row g-3">
-                  <div class="col-6">
-                    <div class="stat-card">
-                      <div class="stat-value">Laravel</div>
-                      <div class="stat-label">10 / 12</div>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="stat-card">
-                      <div class="stat-value">RN</div>
-                      <div class="stat-label">Expo SDK 52</div>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="stat-card">
-                      <div class="stat-value">CI/CD</div>
-                      <div class="stat-label">GH Actions</div>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="stat-card">
-                      <div class="stat-value">DB</div>
-                      <div class="stat-label">MySQL / Redis</div>
-                    </div>
-                  </div>
-                </div>
-                <hr class="divider my-4">
-                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#resumeModal">
-                  <i class="fa-solid fa-file-lines me-2"></i>View Resume (PDF)
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero__id">
+        <img class="avatar" src="assets/profile.jpg" alt="Ebuka Francis Mbanusi" width="56" height="56" />
         <div>
-          <div class="footer-brand">Ebuka<span class="dot">.</span>dev </div>
-          <div class="footer-copy">© <span id="year"></span> Ebuka Francis Mbanusi. All rights reserved.</div>
-        </div>
-        <div class="d-flex gap-3 align-items-center footer-links">
-          <a aria-label="GitHub" href="https://github.com/coder-frank" target="_blank" rel="noopener"><i class="fa-brands fa-github fa-lg"></i></a>
-          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/kcoder" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin fa-lg"></i></a>
-          <a aria-label="X / Twitter" href="https://x.com/mbanusiF" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter fa-lg"></i></a>
+          <p class="mono muted small">backend engineer · lagos, ng · @coder-frank</p>
+          <p class="status"><span class="dot dot--ok pulse"></span>open to work: roles &amp; contracts</p>
         </div>
       </div>
-    </footer>
-
-    <!-- ===== PROJECT MODAL ===== -->
-    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content modal-pop">
-          <div class="modal-header">
-            <h5 class="modal-title" id="projectModalTitle">
-              <i class="fa-solid fa-circle-info me-2"></i>Project Details
-            </h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div class="pm-hero">
-              <div class="pm-icon" id="projectModalIcon"><i class="fa-solid fa-cube"></i></div>
-              <div>
-                <div class="pm-stack" id="projectModalStack">Stack</div>
-                <div class="pm-desc" id="projectModalDesc">Description</div>
-              </div>
-            </div>
-            <div class="pm-grid">
-              <div class="pm-card">
-                <div class="pm-card-title"><i class="fa-solid fa-star me-2"></i>Key Features</div>
-                <ul class="pm-list" id="projectModalFeatures"></ul>
-              </div>
-              <div class="pm-card">
-                <div class="pm-card-title"><i class="fa-solid fa-diagram-project me-2"></i>What I Built</div>
-                <ul class="pm-list" id="projectModalRole"></ul>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <a class="btn btn-outline" id="projectModalLink" href="#" target="_blank" rel="noopener">
-              <i class="fa-solid fa-up-right-from-square me-2"></i>Open Project
-            </a>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          </div>
-        </div>
+      <h1 class="hero__name">Ebuka Mbanusi<span class="caret" aria-hidden="true"></span></h1>
+      <p class="hero__lede">I build the parts of a product nobody sees until they break: <em>payment callbacks, queues, ledgers, sockets</em> and the deploys that carry them to production.</p>
+      <p class="hero__body">Mostly Laravel, with React and React Native when the work reaches the screen. Since 2021 I have built wallets, payment gateways, ticketing, AI content pipelines, real-time chat and a multiplayer game server. The log below shows the kind of traffic they handle.</p>
+      <div class="cta">
+        <a class="btn btn--solid" href="mailto:frankemmanuel249@gmail.com">Email me</a>
+        <button class="btn" type="button" data-copy="frankemmanuel249@gmail.com">Copy email</button>
+        <a class="btn" href="assets/Ebuka_Mbanusi_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a class="btn btn--ghost" href="https://github.com/coder-frank" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>
 
-    <!-- ===== RESUME MODAL ===== -->
-    <div class="modal fade" id="resumeModal" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-lg-down">
-        <div class="modal-content modal-pop">
-          <div class="modal-header">
-            <h5 class="modal-title">
-              <i class="fa-solid fa-file-lines me-2"></i>Resume — Ebuka Francis Mbanusi
-            </h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body p-0" style="height:80vh;">
-            <iframe src="assets/Ebuka_Mbanusi_Resume.pdf" title="Resume PDF" style="width:100%;height:100%;border:0;"></iframe>
-          </div>
-          <div class="modal-footer">
-            <a class="btn btn-primary" href="assets/Ebuka_Mbanusi_Resume.pdf" download>
-              <i class="fa-solid fa-download me-2"></i>Download PDF
-            </a>
-            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          </div>
-        </div>
+      <figure class="log" aria-label="Simulated request log from projects on this page">
+        <figcaption class="log__bar">
+          <span class="log__dots"><i></i><i></i><i></i></span>
+          <span class="mono">tail -f production.log</span>
+          <span class="mono muted log__hint">simulated · hover a line</span>
+          <button class="log__pause mono" id="logPause" type="button" aria-pressed="false">pause</button>
+        </figcaption>
+        <ol class="log__lines mono" id="logLines" aria-live="off"></ol>
+      </figure>
+
+      <dl class="stats mono" id="stats"></dl>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="wrap section" id="uptime" aria-labelledby="uptime-h">
+      <header class="sec-head">
+        <h2 id="uptime-h"><span class="sec-num">00</span>Uptime</h2>
+        <p class="muted mono small" id="contribCaption">fetching GitHub activity…</p>
+      </header>
+      <div class="heat" id="heat" role="img" aria-label="GitHub contributions over the last year"></div>
+      <p class="muted small heat__note">Most of my work lives in private client repositories.</p>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="wrap section" id="work" aria-labelledby="work-h">
+      <header class="sec-head">
+        <h2 id="work-h"><span class="sec-num">01</span>Case studies</h2>
+        <p class="muted">Four systems written up in depth: what I built, how data moves through them and the trade-offs.</p>
+      </header>
+      <div class="featured" id="featured"></div>
+    </section>
+
+    <!-- REGISTRY -->
+    <section class="wrap section" id="registry" aria-labelledby="reg-h">
+      <header class="sec-head">
+        <h2 id="reg-h"><span class="sec-num">02</span>Service registry <span class="count mono" id="regCount"></span></h2>
+        <p class="muted">Every product I have built or worked on, newest first. Most are private client work, so names and summaries only. Open a row for details.</p>
+      </header>
+      <div class="reg-tools">
+        <div class="chips" id="chips" role="group" aria-label="Filter by domain"></div>
+        <label class="search mono"><span aria-hidden="true">/</span><input id="regSearch" type="search" placeholder="grep services…" aria-label="Search services" /></label>
       </div>
-    </div>
+      <div class="legend mono small muted">
+        <span><i class="dot dot--ok"></i>live</span><span><i class="dot dot--dev"></i>in development</span><span><i class="dot dot--shipped"></i>delivered</span><span><i class="dot dot--archive"></i>archived</span>
+      </div>
+      <div class="registry" id="registryList"></div>
+      <p class="muted small empty" id="regEmpty" hidden>No services match. <button class="link" type="button" id="regReset">Clear filters</button></p>
+    </section>
 
-    <!-- JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  </body>
+    <!-- STACK -->
+    <section class="wrap section" id="stack" aria-labelledby="stack-h">
+      <header class="sec-head">
+        <h2 id="stack-h"><span class="sec-num">03</span>Stack</h2>
+        <p class="muted">Laravel first, plus what it takes to ship across the stack.</p>
+      </header>
+      <dl class="stack">
+        <div><dt>Languages</dt><dd>PHP 8.4 · TypeScript · JavaScript · Python · SQL · C</dd></div>
+        <div><dt>Backend</dt><dd>Laravel 10–13 · Sanctum / Passport · Queues &amp; Horizon · Scheduler · Reverb · REST / OpenAPI</dd></div>
+        <div><dt>Money</dt><dd>Paystack · Flutterwave · Stripe · PayPal · Mollie · ledgers · escrow · idempotent webhooks</dd></div>
+        <div><dt>Data</dt><dd>MySQL · PostgreSQL · Redis · Lua scripts · S3 / MinIO</dd></div>
+        <div><dt>Front &amp; mobile</dt><dd>React 19 · Vite · Tailwind · Alpine.js · React Native · Expo / EAS · Flutter</dd></div>
+        <div><dt>Real-time</dt><dd>WebSockets · Laravel Reverb · Pusher · Node <span class="mono">ws</span> · Twilio voice</dd></div>
+        <div><dt>AI &amp; automation</dt><dd>OpenAI · Gemini · Claude · FastAPI · MetaTrader 5 · Telegram bots</dd></div>
+        <div><dt>Infra</dt><dd>Linux · Nginx · Docker · AWS · GitHub Actions · Vercel · Cloudflare</dd></div>
+      </dl>
+    </section>
+
+    <!-- RUNBOOK -->
+    <section class="wrap section" id="runbook" aria-labelledby="run-h">
+      <header class="sec-head">
+        <h2 id="run-h"><span class="sec-num">04</span>Runbook</h2>
+        <p class="muted">How I work, in three rules.</p>
+      </header>
+      <ol class="runbook">
+        <li><h3>Money moves once.</h3><p>Verify every callback, make handlers idempotent, keep an append-only ledger and lock the row before spending from it.</p></li>
+        <li><h3>Slow work goes to a queue.</h3><p>Inbound requests answer fast. Deliveries, renders and notifications go to queues with retries and a record of what failed.</p></li>
+        <li><h3>Production is part of the job.</h3><p>CI/CD, server setup, logs and a written handover, so the system keeps running after I leave.</p></li>
+      </ol>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section class="wrap section" id="changelog" aria-labelledby="cl-h">
+      <header class="sec-head">
+        <h2 id="cl-h"><span class="sec-num">05</span>Changelog</h2>
+        <p class="muted">Where I have been, newest first.</p>
+      </header>
+      <ol class="changelog">
+        <li>
+          <span class="ver mono">v4 · 2024 → now</span>
+          <div><h3>AI &amp; automation: Python, MT5, LLM pipelines</h3>
+          <p>Multi-provider AI content products, trading bots that need a human sign-off before going live, Telegram bots and reporting.</p></div>
+        </li>
+        <li>
+          <span class="ver mono">v3 · 2024 → now</span>
+          <div><h3>Mobile developer: React Native &amp; Expo</h3>
+          <p>Expo apps on top of Laravel APIs: auth, wallets, notifications and EAS builds for an app builder that ships other people's apps.</p></div>
+        </li>
+        <li>
+          <span class="ver mono">v2 · 2023 → now</span>
+          <div><h3>Founder / backend lead: SolexTrade, ResalePlaza, HostAm</h3>
+          <p>Wallets, escrow, orders, payouts and RBAC admin tools, plus the infrastructure: SSL, backups, alerts and deploy pipelines.</p></div>
+        </li>
+        <li>
+          <span class="ver mono">v1 · 2021 → now</span>
+          <div><h3>Freelance backend developer: Laravel, AWS</h3>
+          <p>REST APIs, auth, payment flows, queues, reporting and admin panels for clients, with CI/CD and containerised deploys.</p></div>
+        </li>
+        <li>
+          <span class="ver mono">v0 · 2023</span>
+          <div><h3>ALX Software Engineering</h3>
+          <p>C and Unix fundamentals: wrote a shell and printf from scratch, plus systems and DevOps tracks.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="wrap section contact" id="contact" aria-labelledby="ct-h">
+      <header class="sec-head">
+        <h2 id="ct-h"><span class="sec-num">06</span>Open a request</h2>
+        <p class="muted">Best fit: Laravel APIs, payments and webhooks, queues, real-time features, AWS deploys, and React Native apps on a Laravel backend.</p>
+      </header>
+      <pre class="curl mono" aria-label="Contact details written as a request"><span class="c-m">POST</span> /hire HTTP/1.1
+<span class="c-k">Host:</span> ebuka.dev
+<span class="c-k">To:</span> <a href="mailto:frankemmanuel249@gmail.com">frankemmanuel249@gmail.com</a>
+<span class="c-k">Location:</span> Lagos, NG (UTC+1) · remote friendly
+
+{ <span class="c-k">"role"</span>: <span class="c-s">"backend | full-stack | contract"</span>, <span class="c-k">"problem"</span>: <span class="c-s">"…"</span> }
+
+<span class="c-ok">→ 202 Accepted · I'll get back to you</span></pre>
+      <div class="cta">
+        <a class="btn btn--solid" href="mailto:frankemmanuel249@gmail.com?subject=Hello%20Ebuka">Send request</a>
+        <button class="btn" type="button" data-copy="frankemmanuel249@gmail.com">Copy email</button>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/kcoder" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn--ghost" href="https://x.com/mbanusiF" target="_blank" rel="noopener">X ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap mono small muted">
+    <span>© <span id="year"></span> Ebuka Francis Mbanusi</span>
+    <span><span class="dot dot--ok"></span>all systems operational</span>
+  </footer>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <input id="paletteInput" class="mono" type="text" placeholder="Type a section, project or command…" autocomplete="off" aria-label="Search commands" />
+    <ul id="paletteList" role="listbox"></ul>
+    <p class="palette__foot mono small muted">↑↓ to move · ↵ to open · esc to close</p>
+  </dialog>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/projects.js?v=2026121801"></script>
+  <script src="js/site.js?v=2026121801"></script>
+</body>
 </html>
